@@ -135,7 +135,10 @@ type WrapLayoutOverrides struct {
 }
 
 func defaultWrapLayoutOverrides(v *WrapLayout) WrapLayoutOverrides {
-	return WrapLayoutOverrides{}
+
+	overrides := WrapLayoutOverrides{}
+
+	return overrides
 }
 
 // WrapLayout: box-like layout that can wrap into multiple lines.

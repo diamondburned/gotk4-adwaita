@@ -33,7 +33,10 @@ type SidebarItemOverrides struct {
 }
 
 func defaultSidebarItemOverrides(v *SidebarItem) SidebarItemOverrides {
-	return SidebarItemOverrides{}
+
+	overrides := SidebarItemOverrides{}
+
+	return overrides
 }
 
 // SidebarItem: item within sidebarsection.

@@ -32,7 +32,10 @@ type PreferencesWindowOverrides struct {
 }
 
 func defaultPreferencesWindowOverrides(v *PreferencesWindow) PreferencesWindowOverrides {
-	return PreferencesWindowOverrides{}
+
+	overrides := PreferencesWindowOverrides{}
+
+	return overrides
 }
 
 // PreferencesWindow: window to present an application's preferences.

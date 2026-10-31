@@ -68,7 +68,10 @@ type SqueezerOverrides struct {
 }
 
 func defaultSqueezerOverrides(v *Squeezer) SqueezerOverrides {
-	return SqueezerOverrides{}
+
+	overrides := SqueezerOverrides{}
+
+	return overrides
 }
 
 // Squeezer: best fit container.
@@ -766,7 +769,10 @@ type SqueezerPageOverrides struct {
 }
 
 func defaultSqueezerPageOverrides(v *SqueezerPage) SqueezerPageOverrides {
-	return SqueezerPageOverrides{}
+
+	overrides := SqueezerPageOverrides{}
+
+	return overrides
 }
 
 // SqueezerPage: auxiliary class used by squeezer.

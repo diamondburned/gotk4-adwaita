@@ -115,7 +115,10 @@ type BreakpointOverrides struct {
 }
 
 func defaultBreakpointOverrides(v *Breakpoint) BreakpointOverrides {
-	return BreakpointOverrides{}
+
+	overrides := BreakpointOverrides{}
+
+	return overrides
 }
 
 // Breakpoint describes a breakpoint for window or dialog.

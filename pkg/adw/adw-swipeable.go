@@ -15,6 +15,11 @@ import (
 // #include <stdlib.h>
 // #include <adwaita.h>
 // #include <glib-object.h>
+// extern void _gotk4_adw1_SwipeableInterface_get_swipe_area(AdwSwipeable*, AdwNavigationDirection, gboolean, GdkRectangle*);
+// extern double* _gotk4_adw1_SwipeableInterface_get_snap_points(AdwSwipeable*, int*);
+// extern double _gotk4_adw1_SwipeableInterface_get_progress(AdwSwipeable*);
+// extern double _gotk4_adw1_SwipeableInterface_get_distance(AdwSwipeable*);
+// extern double _gotk4_adw1_SwipeableInterface_get_cancel_progress(AdwSwipeable*);
 // double _gotk4_adw1_Swipeable_virtual_get_cancel_progress(void* fnptr, AdwSwipeable* arg0) {
 //   return ((double (*)(AdwSwipeable*))(fnptr))(arg0);
 // };
@@ -41,6 +46,61 @@ func init() {
 	coreglib.RegisterGValueMarshalers([]coreglib.TypeMarshaler{
 		coreglib.TypeMarshaler{T: GTypeSwipeable, F: marshalSwipeable},
 	})
+}
+
+// SwipeableOverrides contains methods that a subclass can implement
+// for the Swipeable interface. Methods left nil keep the interface's
+// default implementation.
+type SwipeableOverrides struct {
+	// CancelProgress gets the progress self will snap back to after the gesture
+	// is canceled.
+	//
+	// The function returns the following values:
+	//
+	//   - gdouble: cancel progress, unitless.
+	CancelProgress func() float64 // optional
+	// Distance gets the swipe distance of self.
+	//
+	// This corresponds to how many pixels 1 unit represents.
+	//
+	// The function returns the following values:
+	//
+	//   - gdouble: swipe distance in pixels.
+	Distance func() float64 // optional
+	// Progress gets the current progress of self.
+	//
+	// The function returns the following values:
+	//
+	//   - gdouble: current progress, unitless.
+	Progress func() float64 // optional
+	// SnapPoints gets the snap points of self.
+	//
+	// Each snap point represents a progress value that is considered acceptable
+	// to end the swipe on.
+	//
+	// The function returns the following values:
+	//
+	//   - gdoubles: snap points.
+	SnapPoints func() []float64 // optional
+	// SwipeArea gets the area self can start a swipe from for the given
+	// direction and gesture type.
+	//
+	// This can be used to restrict swipes to only be possible from a certain
+	// area, for example, to only allow edge swipes, or to have a draggable
+	// element and ignore swipes elsewhere.
+	//
+	// If not implemented, the default implementation returns the allocation of
+	// self, allowing swipes from anywhere.
+	//
+	// The function takes the following parameters:
+	//
+	//   - navigationDirection: direction of the swipe.
+	//   - isDrag: whether the swipe is caused by a dragging gesture.
+	//
+	// The function returns the following values:
+	//
+	//   - rect: pointer to a rectangle to store the swipe area.
+	SwipeArea func(navigationDirection NavigationDirection, isDrag bool) *gdk.Rectangle // optional
 }
 
 // Swipeable: interface for swipeable widgets.
@@ -79,6 +139,38 @@ type Swipeabler interface {
 }
 
 var _ Swipeabler = (*Swipeable)(nil)
+
+func init() {
+	coreglib.RegisterInterfaceInfo[SwipeableOverrides](
+		GTypeSwipeable,
+		initSwipeableInterface,
+	)
+}
+
+func initSwipeableInterface(giface unsafe.Pointer, overrides SwipeableOverrides) {
+	iface := (*C.AdwSwipeableInterface)(giface)
+
+	if overrides.CancelProgress != nil {
+		iface.get_cancel_progress = (*[0]byte)(C._gotk4_adw1_SwipeableInterface_get_cancel_progress)
+	}
+
+	if overrides.Distance != nil {
+		iface.get_distance = (*[0]byte)(C._gotk4_adw1_SwipeableInterface_get_distance)
+	}
+
+	if overrides.Progress != nil {
+		iface.get_progress = (*[0]byte)(C._gotk4_adw1_SwipeableInterface_get_progress)
+	}
+
+	if overrides.SnapPoints != nil {
+		iface.get_snap_points = (*[0]byte)(C._gotk4_adw1_SwipeableInterface_get_snap_points)
+	}
+
+	if overrides.SwipeArea != nil {
+		iface.get_swipe_area = (*[0]byte)(C._gotk4_adw1_SwipeableInterface_get_swipe_area)
+	}
+
+}
 
 func wrapSwipeable(obj *coreglib.Object) *Swipeable {
 	return &Swipeable{

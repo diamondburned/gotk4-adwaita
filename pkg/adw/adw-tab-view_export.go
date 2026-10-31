@@ -18,7 +18,7 @@ func _gotk4_adw1_TabView_ConnectClosePage(arg0 C.gpointer, arg1 *C.AdwTabPage, a
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg2))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -46,7 +46,7 @@ func _gotk4_adw1_TabView_ConnectCreateWindow(arg0 C.gpointer, arg1 C.guintptr) (
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg1))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -70,7 +70,7 @@ func _gotk4_adw1_TabView_ConnectIndicatorActivated(arg0 C.gpointer, arg1 *C.AdwT
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg2))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -90,7 +90,7 @@ func _gotk4_adw1_TabView_ConnectPageAttached(arg0 C.gpointer, arg1 *C.AdwTabPage
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg3))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -112,7 +112,7 @@ func _gotk4_adw1_TabView_ConnectPageDetached(arg0 C.gpointer, arg1 *C.AdwTabPage
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg3))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -134,7 +134,7 @@ func _gotk4_adw1_TabView_ConnectPageReordered(arg0 C.gpointer, arg1 *C.AdwTabPag
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg3))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -156,7 +156,7 @@ func _gotk4_adw1_TabView_ConnectSetupMenu(arg0 C.gpointer, arg1 *C.AdwTabPage, a
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg2))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 

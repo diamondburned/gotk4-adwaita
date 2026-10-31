@@ -32,7 +32,10 @@ type PreferencesDialogOverrides struct {
 }
 
 func defaultPreferencesDialogOverrides(v *PreferencesDialog) PreferencesDialogOverrides {
-	return PreferencesDialogOverrides{}
+
+	overrides := PreferencesDialogOverrides{}
+
+	return overrides
 }
 
 // PreferencesDialog: dialog showing application's preferences.

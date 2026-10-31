@@ -32,7 +32,10 @@ type ViewSwitcherTitleOverrides struct {
 }
 
 func defaultViewSwitcherTitleOverrides(v *ViewSwitcherTitle) ViewSwitcherTitleOverrides {
-	return ViewSwitcherTitleOverrides{}
+
+	overrides := ViewSwitcherTitleOverrides{}
+
+	return overrides
 }
 
 // ViewSwitcherTitle: view switcher title.

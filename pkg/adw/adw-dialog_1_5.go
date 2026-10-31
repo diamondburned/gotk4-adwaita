@@ -82,11 +82,34 @@ type DialogOverrides struct {
 }
 
 func defaultDialogOverrides(v *Dialog) DialogOverrides {
-	return DialogOverrides{
-		CloseAttempt: v.closeAttempt,
-		Closed:       v.closed,
+	var pclass *C.AdwDialogClass
+	if parentClass := coreglib.PeekParentClass(v); parentClass != nil {
+		if C.g_type_check_class_is_a((*C.GTypeClass)(parentClass), C.GType(GTypeDialog)) != C.FALSE {
+			pclass = (*C.AdwDialogClass)(parentClass)
+		}
 	}
+
+	overrides := DialogOverrides{
+
+		CloseAttempt: noop_Dialog_CloseAttempt,
+		Closed:       noop_Dialog_Closed,
+	}
+	if pclass != nil {
+
+		if pclass.close_attempt != nil {
+			overrides.CloseAttempt = v.closeAttempt
+		}
+		if pclass.closed != nil {
+			overrides.Closed = v.closed
+		}
+	}
+
+	return overrides
 }
+
+func noop_Dialog_CloseAttempt() {}
+
+func noop_Dialog_Closed() {}
 
 // Dialog: adaptive dialog container.
 //

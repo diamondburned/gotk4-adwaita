@@ -32,7 +32,10 @@ type PreferencesPageOverrides struct {
 }
 
 func defaultPreferencesPageOverrides(v *PreferencesPage) PreferencesPageOverrides {
-	return PreferencesPageOverrides{}
+
+	overrides := PreferencesPageOverrides{}
+
+	return overrides
 }
 
 // PreferencesPage: page from preferencesdialog.

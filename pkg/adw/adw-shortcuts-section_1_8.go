@@ -33,7 +33,10 @@ type ShortcutsSectionOverrides struct {
 }
 
 func defaultShortcutsSectionOverrides(v *ShortcutsSection) ShortcutsSectionOverrides {
-	return ShortcutsSectionOverrides{}
+
+	overrides := ShortcutsSectionOverrides{}
+
+	return overrides
 }
 
 // ShortcutsSection: object representing a section in shortcutsdialog.

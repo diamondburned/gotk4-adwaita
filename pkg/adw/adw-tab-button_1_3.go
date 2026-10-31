@@ -34,7 +34,10 @@ type TabButtonOverrides struct {
 }
 
 func defaultTabButtonOverrides(v *TabButton) TabButtonOverrides {
-	return TabButtonOverrides{}
+
+	overrides := TabButtonOverrides{}
+
+	return overrides
 }
 
 // TabButton: button that displays the number of tabview pages.

@@ -32,7 +32,10 @@ type OverlaySplitViewOverrides struct {
 }
 
 func defaultOverlaySplitViewOverrides(v *OverlaySplitView) OverlaySplitViewOverrides {
-	return OverlaySplitViewOverrides{}
+
+	overrides := OverlaySplitViewOverrides{}
+
+	return overrides
 }
 
 // OverlaySplitView: widget presenting sidebar and content side by side or as an

@@ -32,7 +32,10 @@ type PreferencesRowOverrides struct {
 }
 
 func defaultPreferencesRowOverrides(v *PreferencesRow) PreferencesRowOverrides {
-	return PreferencesRowOverrides{}
+
+	overrides := PreferencesRowOverrides{}
+
+	return overrides
 }
 
 // PreferencesRow: gtk.ListBoxRow used to present preferences.

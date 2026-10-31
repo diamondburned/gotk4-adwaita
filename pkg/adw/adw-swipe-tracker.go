@@ -36,7 +36,10 @@ type SwipeTrackerOverrides struct {
 }
 
 func defaultSwipeTrackerOverrides(v *SwipeTracker) SwipeTrackerOverrides {
-	return SwipeTrackerOverrides{}
+
+	overrides := SwipeTrackerOverrides{}
+
+	return overrides
 }
 
 // SwipeTracker: swipe tracker used in carousel, navigationview and

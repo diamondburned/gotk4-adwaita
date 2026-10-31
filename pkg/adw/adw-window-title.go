@@ -32,7 +32,10 @@ type WindowTitleOverrides struct {
 }
 
 func defaultWindowTitleOverrides(v *WindowTitle) WindowTitleOverrides {
-	return WindowTitleOverrides{}
+
+	overrides := WindowTitleOverrides{}
+
+	return overrides
 }
 
 // WindowTitle: helper widget for setting a window's title and subtitle.

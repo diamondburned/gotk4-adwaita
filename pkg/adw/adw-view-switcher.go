@@ -61,7 +61,10 @@ type ViewSwitcherOverrides struct {
 }
 
 func defaultViewSwitcherOverrides(v *ViewSwitcher) ViewSwitcherOverrides {
-	return ViewSwitcherOverrides{}
+
+	overrides := ViewSwitcherOverrides{}
+
+	return overrides
 }
 
 // ViewSwitcher: adaptive view switcher.

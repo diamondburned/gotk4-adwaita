@@ -32,7 +32,10 @@ type ShortcutLabelOverrides struct {
 }
 
 func defaultShortcutLabelOverrides(v *ShortcutLabel) ShortcutLabelOverrides {
-	return ShortcutLabelOverrides{}
+
+	overrides := ShortcutLabelOverrides{}
+
+	return overrides
 }
 
 // ShortcutLabel: widget that displays a keyboard shortcut.

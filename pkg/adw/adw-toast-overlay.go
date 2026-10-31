@@ -32,7 +32,10 @@ type ToastOverlayOverrides struct {
 }
 
 func defaultToastOverlayOverrides(v *ToastOverlay) ToastOverlayOverrides {
-	return ToastOverlayOverrides{}
+
+	overrides := ToastOverlayOverrides{}
+
+	return overrides
 }
 
 // ToastOverlay: widget showing toasts above its content.

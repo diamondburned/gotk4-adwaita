@@ -33,7 +33,10 @@ type BannerOverrides struct {
 }
 
 func defaultBannerOverrides(v *Banner) BannerOverrides {
-	return BannerOverrides{}
+
+	overrides := BannerOverrides{}
+
+	return overrides
 }
 
 // Banner: bar with contextual information.

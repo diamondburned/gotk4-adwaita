@@ -54,10 +54,28 @@ type MessageDialogOverrides struct {
 }
 
 func defaultMessageDialogOverrides(v *MessageDialog) MessageDialogOverrides {
-	return MessageDialogOverrides{
-		Response: v.response,
+	var pclass *C.AdwMessageDialogClass
+	if parentClass := coreglib.PeekParentClass(v); parentClass != nil {
+		if C.g_type_check_class_is_a((*C.GTypeClass)(parentClass), C.GType(GTypeMessageDialog)) != C.FALSE {
+			pclass = (*C.AdwMessageDialogClass)(parentClass)
+		}
 	}
+
+	overrides := MessageDialogOverrides{
+
+		Response: noop_MessageDialog_Response,
+	}
+	if pclass != nil {
+
+		if pclass.response != nil {
+			overrides.Response = v.response
+		}
+	}
+
+	return overrides
 }
+
+func noop_MessageDialog_Response(response string) {}
 
 // MessageDialog: dialog presenting a message or a question.
 //

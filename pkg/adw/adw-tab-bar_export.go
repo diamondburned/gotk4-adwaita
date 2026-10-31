@@ -20,7 +20,7 @@ func _gotk4_adw1_TabBar_ConnectExtraDragDrop(arg0 C.gpointer, arg1 *C.AdwTabPage
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg3))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -50,7 +50,7 @@ func _gotk4_adw1_TabBar_ConnectExtraDragValue(arg0 C.gpointer, arg1 *C.AdwTabPag
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg3))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 

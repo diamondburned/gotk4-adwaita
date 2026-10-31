@@ -33,7 +33,10 @@ type AboutWindowOverrides struct {
 }
 
 func defaultAboutWindowOverrides(v *AboutWindow) AboutWindowOverrides {
-	return AboutWindowOverrides{}
+
+	overrides := AboutWindowOverrides{}
+
+	return overrides
 }
 
 // AboutWindow: window showing information about the application.

@@ -66,7 +66,10 @@ type ToastOverrides struct {
 }
 
 func defaultToastOverrides(v *Toast) ToastOverrides {
-	return ToastOverrides{}
+
+	overrides := ToastOverrides{}
+
+	return overrides
 }
 
 // Toast: helper object for toastoverlay.

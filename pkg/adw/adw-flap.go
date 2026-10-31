@@ -110,7 +110,10 @@ type FlapOverrides struct {
 }
 
 func defaultFlapOverrides(v *Flap) FlapOverrides {
-	return FlapOverrides{}
+
+	overrides := FlapOverrides{}
+
+	return overrides
 }
 
 // Flap: adaptive container acting like a box or an overlay.

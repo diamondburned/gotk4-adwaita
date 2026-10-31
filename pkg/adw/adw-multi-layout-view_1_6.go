@@ -32,7 +32,10 @@ type MultiLayoutViewOverrides struct {
 }
 
 func defaultMultiLayoutViewOverrides(v *MultiLayoutView) MultiLayoutViewOverrides {
-	return MultiLayoutViewOverrides{}
+
+	overrides := MultiLayoutViewOverrides{}
+
+	return overrides
 }
 
 // MultiLayoutView: widget for switching between different layouts.

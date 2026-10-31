@@ -33,7 +33,10 @@ type ButtonRowOverrides struct {
 }
 
 func defaultButtonRowOverrides(v *ButtonRow) ButtonRowOverrides {
-	return ButtonRowOverrides{}
+
+	overrides := ButtonRowOverrides{}
+
+	return overrides
 }
 
 // ButtonRow: gtk.ListBoxRow that looks like a button.

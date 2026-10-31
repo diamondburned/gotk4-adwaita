@@ -71,7 +71,10 @@ type InlineViewSwitcherOverrides struct {
 }
 
 func defaultInlineViewSwitcherOverrides(v *InlineViewSwitcher) InlineViewSwitcherOverrides {
-	return InlineViewSwitcherOverrides{}
+
+	overrides := InlineViewSwitcherOverrides{}
+
+	return overrides
 }
 
 // InlineViewSwitcher: view switcher that uses a toggle group.

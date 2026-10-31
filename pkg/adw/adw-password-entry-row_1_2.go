@@ -31,7 +31,10 @@ type PasswordEntryRowOverrides struct {
 }
 
 func defaultPasswordEntryRowOverrides(v *PasswordEntryRow) PasswordEntryRowOverrides {
-	return PasswordEntryRowOverrides{}
+
+	overrides := PasswordEntryRowOverrides{}
+
+	return overrides
 }
 
 // PasswordEntryRow: entryrow tailored for entering secrets.

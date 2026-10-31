@@ -78,7 +78,10 @@ type LeafletOverrides struct {
 }
 
 func defaultLeafletOverrides(v *Leaflet) LeafletOverrides {
-	return LeafletOverrides{}
+
+	overrides := LeafletOverrides{}
+
+	return overrides
 }
 
 // Leaflet: adaptive container acting like a box or a stack.
@@ -1175,7 +1178,10 @@ type LeafletPageOverrides struct {
 }
 
 func defaultLeafletPageOverrides(v *LeafletPage) LeafletPageOverrides {
-	return LeafletPageOverrides{}
+
+	overrides := LeafletPageOverrides{}
+
+	return overrides
 }
 
 // LeafletPage: auxiliary class used by leaflet.

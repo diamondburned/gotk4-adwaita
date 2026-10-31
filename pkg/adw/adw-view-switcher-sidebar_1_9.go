@@ -33,7 +33,10 @@ type ViewSwitcherSidebarOverrides struct {
 }
 
 func defaultViewSwitcherSidebarOverrides(v *ViewSwitcherSidebar) ViewSwitcherSidebarOverrides {
-	return ViewSwitcherSidebarOverrides{}
+
+	overrides := ViewSwitcherSidebarOverrides{}
+
+	return overrides
 }
 
 // ViewSwitcherSidebar: adaptive sidebar that controls an viewstack.

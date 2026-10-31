@@ -44,10 +44,28 @@ type AlertDialogOverrides struct {
 }
 
 func defaultAlertDialogOverrides(v *AlertDialog) AlertDialogOverrides {
-	return AlertDialogOverrides{
-		Response: v.response,
+	var pclass *C.AdwAlertDialogClass
+	if parentClass := coreglib.PeekParentClass(v); parentClass != nil {
+		if C.g_type_check_class_is_a((*C.GTypeClass)(parentClass), C.GType(GTypeAlertDialog)) != C.FALSE {
+			pclass = (*C.AdwAlertDialogClass)(parentClass)
+		}
 	}
+
+	overrides := AlertDialogOverrides{
+
+		Response: noop_AlertDialog_Response,
+	}
+	if pclass != nil {
+
+		if pclass.response != nil {
+			overrides.Response = v.response
+		}
+	}
+
+	return overrides
 }
+
+func noop_AlertDialog_Response(response string) {}
 
 // AlertDialog: dialog presenting a message or a question.
 //

@@ -37,7 +37,10 @@ type PreferencesGroupOverrides struct {
 }
 
 func defaultPreferencesGroupOverrides(v *PreferencesGroup) PreferencesGroupOverrides {
-	return PreferencesGroupOverrides{}
+
+	overrides := PreferencesGroupOverrides{}
+
+	return overrides
 }
 
 // PreferencesGroup: group of preference rows.

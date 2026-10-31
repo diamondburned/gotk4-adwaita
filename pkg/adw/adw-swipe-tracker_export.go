@@ -16,7 +16,7 @@ func _gotk4_adw1_SwipeTracker_ConnectBeginSwipe(arg0 C.gpointer, arg1 C.guintptr
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg1))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -32,7 +32,7 @@ func _gotk4_adw1_SwipeTracker_ConnectEndSwipe(arg0 C.gpointer, arg1 C.gdouble, a
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg3))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -54,7 +54,7 @@ func _gotk4_adw1_SwipeTracker_ConnectPrepare(arg0 C.gpointer, arg1 C.AdwNavigati
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg2))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -74,7 +74,7 @@ func _gotk4_adw1_SwipeTracker_ConnectUpdateSwipe(arg0 C.gpointer, arg1 C.gdouble
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg2))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 

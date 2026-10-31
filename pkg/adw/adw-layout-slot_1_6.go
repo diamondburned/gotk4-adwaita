@@ -32,7 +32,10 @@ type LayoutSlotOverrides struct {
 }
 
 func defaultLayoutSlotOverrides(v *LayoutSlot) LayoutSlotOverrides {
-	return LayoutSlotOverrides{}
+
+	overrides := LayoutSlotOverrides{}
+
+	return overrides
 }
 
 // LayoutSlot: child slot within layout.

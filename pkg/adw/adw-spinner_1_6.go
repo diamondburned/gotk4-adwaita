@@ -31,7 +31,10 @@ type SpinnerOverrides struct {
 }
 
 func defaultSpinnerOverrides(v *Spinner) SpinnerOverrides {
-	return SpinnerOverrides{}
+
+	overrides := SpinnerOverrides{}
+
+	return overrides
 }
 
 // Spinner: widget showing a loading spinner.

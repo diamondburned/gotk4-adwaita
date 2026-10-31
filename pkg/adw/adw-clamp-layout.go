@@ -32,7 +32,10 @@ type ClampLayoutOverrides struct {
 }
 
 func defaultClampLayoutOverrides(v *ClampLayout) ClampLayoutOverrides {
-	return ClampLayoutOverrides{}
+
+	overrides := ClampLayoutOverrides{}
+
+	return overrides
 }
 
 // ClampLayout: layout manager constraining its children to a given size.

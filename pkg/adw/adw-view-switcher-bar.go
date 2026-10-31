@@ -32,7 +32,10 @@ type ViewSwitcherBarOverrides struct {
 }
 
 func defaultViewSwitcherBarOverrides(v *ViewSwitcherBar) ViewSwitcherBarOverrides {
-	return ViewSwitcherBarOverrides{}
+
+	overrides := ViewSwitcherBarOverrides{}
+
+	return overrides
 }
 
 // ViewSwitcherBar: view switcher action bar.

@@ -20,7 +20,7 @@ func _gotk4_adw1_Sidebar_ConnectActivated(arg0 C.gpointer, arg1 C.guint, arg2 C.
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg2))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -40,7 +40,7 @@ func _gotk4_adw1_Sidebar_ConnectDrop(arg0 C.gpointer, arg1 C.guint, arg2 *C.GVal
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg4))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -72,7 +72,7 @@ func _gotk4_adw1_Sidebar_ConnectDropEnter(arg0 C.gpointer, arg1 C.guint, arg2 C.
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg2))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -98,7 +98,7 @@ func _gotk4_adw1_Sidebar_ConnectDropValueLoaded(arg0 C.gpointer, arg1 C.guint, a
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg3))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 
@@ -126,7 +126,7 @@ func _gotk4_adw1_Sidebar_ConnectSetupMenu(arg0 C.gpointer, arg1 *C.AdwSidebarIte
 	{
 		closure := coreglib.ConnectedGeneratedClosure(uintptr(arg2))
 		if closure == nil {
-			panic("given unknown closure user_data")
+			return
 		}
 		defer closure.TryRepanic()
 

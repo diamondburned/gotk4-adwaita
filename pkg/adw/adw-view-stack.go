@@ -35,7 +35,10 @@ type ViewStackOverrides struct {
 }
 
 func defaultViewStackOverrides(v *ViewStack) ViewStackOverrides {
-	return ViewStackOverrides{}
+
+	overrides := ViewStackOverrides{}
+
+	return overrides
 }
 
 // ViewStack: view container for viewswitcher.
@@ -750,7 +753,10 @@ type ViewStackPageOverrides struct {
 }
 
 func defaultViewStackPageOverrides(v *ViewStackPage) ViewStackPageOverrides {
-	return ViewStackPageOverrides{}
+
+	overrides := ViewStackPageOverrides{}
+
+	return overrides
 }
 
 // ViewStackPage: auxiliary class used by viewstack.

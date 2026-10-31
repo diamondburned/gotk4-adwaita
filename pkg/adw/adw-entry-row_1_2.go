@@ -35,7 +35,10 @@ type EntryRowOverrides struct {
 }
 
 func defaultEntryRowOverrides(v *EntryRow) EntryRowOverrides {
-	return EntryRowOverrides{}
+
+	overrides := EntryRowOverrides{}
+
+	return overrides
 }
 
 // EntryRow: gtk.ListBoxRow with an embedded text entry.

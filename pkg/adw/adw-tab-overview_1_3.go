@@ -37,7 +37,10 @@ type TabOverviewOverrides struct {
 }
 
 func defaultTabOverviewOverrides(v *TabOverview) TabOverviewOverrides {
-	return TabOverviewOverrides{}
+
+	overrides := TabOverviewOverrides{}
+
+	return overrides
 }
 
 // TabOverview: tab overview for tabview.

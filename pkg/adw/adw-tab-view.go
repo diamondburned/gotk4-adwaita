@@ -42,7 +42,10 @@ type TabPageOverrides struct {
 }
 
 func defaultTabPageOverrides(v *TabPage) TabPageOverrides {
-	return TabPageOverrides{}
+
+	overrides := TabPageOverrides{}
+
+	return overrides
 }
 
 // TabPage: auxiliary class used by tabview.
@@ -804,7 +807,10 @@ type TabViewOverrides struct {
 }
 
 func defaultTabViewOverrides(v *TabView) TabViewOverrides {
-	return TabViewOverrides{}
+
+	overrides := TabViewOverrides{}
+
+	return overrides
 }
 
 // TabView: dynamic tabbed container.

@@ -5,17 +5,112 @@ package adw
 import (
 	"unsafe"
 
+	"github.com/diamondburned/gotk4/pkg/core/gextras"
 	coreglib "github.com/diamondburned/gotk4/pkg/core/glib"
+	"github.com/diamondburned/gotk4/pkg/gdk/v4"
 )
 
 // #include <stdlib.h>
 // #include <adwaita.h>
 import "C"
 
+//export _gotk4_adw1_SwipeableInterface_get_cancel_progress
+func _gotk4_adw1_SwipeableInterface_get_cancel_progress(arg0 *C.AdwSwipeable) (cret C.double) {
+	instance0 := coreglib.Take(unsafe.Pointer(arg0))
+	overrides := coreglib.OverridesFromGType[SwipeableOverrides](instance0)
+	if overrides.CancelProgress == nil {
+		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected SwipeableOverrides.CancelProgress, got none")
+	}
+
+	gdouble := overrides.CancelProgress()
+
+	var _ float64
+
+	cret = C.double(gdouble)
+
+	return cret
+}
+
+//export _gotk4_adw1_SwipeableInterface_get_distance
+func _gotk4_adw1_SwipeableInterface_get_distance(arg0 *C.AdwSwipeable) (cret C.double) {
+	instance0 := coreglib.Take(unsafe.Pointer(arg0))
+	overrides := coreglib.OverridesFromGType[SwipeableOverrides](instance0)
+	if overrides.Distance == nil {
+		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected SwipeableOverrides.Distance, got none")
+	}
+
+	gdouble := overrides.Distance()
+
+	var _ float64
+
+	cret = C.double(gdouble)
+
+	return cret
+}
+
+//export _gotk4_adw1_SwipeableInterface_get_progress
+func _gotk4_adw1_SwipeableInterface_get_progress(arg0 *C.AdwSwipeable) (cret C.double) {
+	instance0 := coreglib.Take(unsafe.Pointer(arg0))
+	overrides := coreglib.OverridesFromGType[SwipeableOverrides](instance0)
+	if overrides.Progress == nil {
+		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected SwipeableOverrides.Progress, got none")
+	}
+
+	gdouble := overrides.Progress()
+
+	var _ float64
+
+	cret = C.double(gdouble)
+
+	return cret
+}
+
+//export _gotk4_adw1_SwipeableInterface_get_snap_points
+func _gotk4_adw1_SwipeableInterface_get_snap_points(arg0 *C.AdwSwipeable, arg1 *C.int) (cret *C.double) {
+	instance0 := coreglib.Take(unsafe.Pointer(arg0))
+	overrides := coreglib.OverridesFromGType[SwipeableOverrides](instance0)
+	if overrides.SnapPoints == nil {
+		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected SwipeableOverrides.SnapPoints, got none")
+	}
+
+	gdoubles := overrides.SnapPoints()
+
+	var _ []float64
+
+	*arg1 = (C.int)(len(gdoubles))
+	cret = (*C.double)(C.calloc(C.size_t(len(gdoubles)), C.size_t(C.sizeof_double)))
+	copy(unsafe.Slice((*float64)(cret), len(gdoubles)), gdoubles)
+
+	return cret
+}
+
+//export _gotk4_adw1_SwipeableInterface_get_swipe_area
+func _gotk4_adw1_SwipeableInterface_get_swipe_area(arg0 *C.AdwSwipeable, arg1 C.AdwNavigationDirection, arg2 C.gboolean, arg3 *C.GdkRectangle) {
+	instance0 := coreglib.Take(unsafe.Pointer(arg0))
+	overrides := coreglib.OverridesFromGType[SwipeableOverrides](instance0)
+	if overrides.SwipeArea == nil {
+		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected SwipeableOverrides.SwipeArea, got none")
+	}
+
+	var _navigationDirection NavigationDirection // out
+	var _isDrag bool                             // out
+
+	_navigationDirection = NavigationDirection(arg1)
+	if arg2 != 0 {
+		_isDrag = true
+	}
+
+	rect := overrides.SwipeArea(_navigationDirection, _isDrag)
+
+	var _ *gdk.Rectangle
+
+	*arg3 = *(*C.GdkRectangle)(gextras.StructNative(unsafe.Pointer(rect)))
+}
+
 //export _gotk4_adw1_ActionRowClass_activate
 func _gotk4_adw1_ActionRowClass_activate(arg0 *C.AdwActionRow) {
 	instance0 := coreglib.Take(unsafe.Pointer(arg0))
-	overrides := coreglib.OverridesFromObj[ActionRowOverrides](instance0)
+	overrides := coreglib.OverridesFromGType[ActionRowOverrides](instance0)
 	if overrides.Activate == nil {
 		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected ActionRowOverrides.Activate, got none")
 	}
@@ -26,7 +121,7 @@ func _gotk4_adw1_ActionRowClass_activate(arg0 *C.AdwActionRow) {
 //export _gotk4_adw1_AlertDialogClass_response
 func _gotk4_adw1_AlertDialogClass_response(arg0 *C.AdwAlertDialog, arg1 *C.char) {
 	instance0 := coreglib.Take(unsafe.Pointer(arg0))
-	overrides := coreglib.OverridesFromObj[AlertDialogOverrides](instance0)
+	overrides := coreglib.OverridesFromGType[AlertDialogOverrides](instance0)
 	if overrides.Response == nil {
 		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected AlertDialogOverrides.Response, got none")
 	}
@@ -41,7 +136,7 @@ func _gotk4_adw1_AlertDialogClass_response(arg0 *C.AdwAlertDialog, arg1 *C.char)
 //export _gotk4_adw1_DialogClass_close_attempt
 func _gotk4_adw1_DialogClass_close_attempt(arg0 *C.AdwDialog) {
 	instance0 := coreglib.Take(unsafe.Pointer(arg0))
-	overrides := coreglib.OverridesFromObj[DialogOverrides](instance0)
+	overrides := coreglib.OverridesFromGType[DialogOverrides](instance0)
 	if overrides.CloseAttempt == nil {
 		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected DialogOverrides.CloseAttempt, got none")
 	}
@@ -52,7 +147,7 @@ func _gotk4_adw1_DialogClass_close_attempt(arg0 *C.AdwDialog) {
 //export _gotk4_adw1_DialogClass_closed
 func _gotk4_adw1_DialogClass_closed(arg0 *C.AdwDialog) {
 	instance0 := coreglib.Take(unsafe.Pointer(arg0))
-	overrides := coreglib.OverridesFromObj[DialogOverrides](instance0)
+	overrides := coreglib.OverridesFromGType[DialogOverrides](instance0)
 	if overrides.Closed == nil {
 		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected DialogOverrides.Closed, got none")
 	}
@@ -63,7 +158,7 @@ func _gotk4_adw1_DialogClass_closed(arg0 *C.AdwDialog) {
 //export _gotk4_adw1_MessageDialogClass_response
 func _gotk4_adw1_MessageDialogClass_response(arg0 *C.AdwMessageDialog, arg1 *C.char) {
 	instance0 := coreglib.Take(unsafe.Pointer(arg0))
-	overrides := coreglib.OverridesFromObj[MessageDialogOverrides](instance0)
+	overrides := coreglib.OverridesFromGType[MessageDialogOverrides](instance0)
 	if overrides.Response == nil {
 		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected MessageDialogOverrides.Response, got none")
 	}
@@ -78,7 +173,7 @@ func _gotk4_adw1_MessageDialogClass_response(arg0 *C.AdwMessageDialog, arg1 *C.c
 //export _gotk4_adw1_NavigationPageClass_hidden
 func _gotk4_adw1_NavigationPageClass_hidden(arg0 *C.AdwNavigationPage) {
 	instance0 := coreglib.Take(unsafe.Pointer(arg0))
-	overrides := coreglib.OverridesFromObj[NavigationPageOverrides](instance0)
+	overrides := coreglib.OverridesFromGType[NavigationPageOverrides](instance0)
 	if overrides.Hidden == nil {
 		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected NavigationPageOverrides.Hidden, got none")
 	}
@@ -89,7 +184,7 @@ func _gotk4_adw1_NavigationPageClass_hidden(arg0 *C.AdwNavigationPage) {
 //export _gotk4_adw1_NavigationPageClass_hiding
 func _gotk4_adw1_NavigationPageClass_hiding(arg0 *C.AdwNavigationPage) {
 	instance0 := coreglib.Take(unsafe.Pointer(arg0))
-	overrides := coreglib.OverridesFromObj[NavigationPageOverrides](instance0)
+	overrides := coreglib.OverridesFromGType[NavigationPageOverrides](instance0)
 	if overrides.Hiding == nil {
 		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected NavigationPageOverrides.Hiding, got none")
 	}
@@ -100,7 +195,7 @@ func _gotk4_adw1_NavigationPageClass_hiding(arg0 *C.AdwNavigationPage) {
 //export _gotk4_adw1_NavigationPageClass_showing
 func _gotk4_adw1_NavigationPageClass_showing(arg0 *C.AdwNavigationPage) {
 	instance0 := coreglib.Take(unsafe.Pointer(arg0))
-	overrides := coreglib.OverridesFromObj[NavigationPageOverrides](instance0)
+	overrides := coreglib.OverridesFromGType[NavigationPageOverrides](instance0)
 	if overrides.Showing == nil {
 		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected NavigationPageOverrides.Showing, got none")
 	}
@@ -111,7 +206,7 @@ func _gotk4_adw1_NavigationPageClass_showing(arg0 *C.AdwNavigationPage) {
 //export _gotk4_adw1_NavigationPageClass_shown
 func _gotk4_adw1_NavigationPageClass_shown(arg0 *C.AdwNavigationPage) {
 	instance0 := coreglib.Take(unsafe.Pointer(arg0))
-	overrides := coreglib.OverridesFromObj[NavigationPageOverrides](instance0)
+	overrides := coreglib.OverridesFromGType[NavigationPageOverrides](instance0)
 	if overrides.Shown == nil {
 		panic("gotk4: " + instance0.TypeFromInstance().String() + ": expected NavigationPageOverrides.Shown, got none")
 	}

@@ -70,7 +70,10 @@ type SidebarOverrides struct {
 }
 
 func defaultSidebarOverrides(v *Sidebar) SidebarOverrides {
-	return SidebarOverrides{}
+
+	overrides := SidebarOverrides{}
+
+	return overrides
 }
 
 // Sidebar: adaptive sidebar widget.

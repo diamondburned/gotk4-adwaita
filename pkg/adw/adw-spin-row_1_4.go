@@ -34,7 +34,10 @@ type SpinRowOverrides struct {
 }
 
 func defaultSpinRowOverrides(v *SpinRow) SpinRowOverrides {
-	return SpinRowOverrides{}
+
+	overrides := SpinRowOverrides{}
+
+	return overrides
 }
 
 // SpinRow: actionrow with an embedded spin button.

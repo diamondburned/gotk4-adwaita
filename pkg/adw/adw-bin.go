@@ -32,7 +32,10 @@ type BinOverrides struct {
 }
 
 func defaultBinOverrides(v *Bin) BinOverrides {
-	return BinOverrides{}
+
+	overrides := BinOverrides{}
+
+	return overrides
 }
 
 // Bin: widget with one child.

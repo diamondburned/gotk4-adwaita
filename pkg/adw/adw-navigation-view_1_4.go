@@ -71,13 +71,46 @@ type NavigationPageOverrides struct {
 }
 
 func defaultNavigationPageOverrides(v *NavigationPage) NavigationPageOverrides {
-	return NavigationPageOverrides{
-		Hidden:  v.hidden,
-		Hiding:  v.hiding,
-		Showing: v.showing,
-		Shown:   v.shown,
+	var pclass *C.AdwNavigationPageClass
+	if parentClass := coreglib.PeekParentClass(v); parentClass != nil {
+		if C.g_type_check_class_is_a((*C.GTypeClass)(parentClass), C.GType(GTypeNavigationPage)) != C.FALSE {
+			pclass = (*C.AdwNavigationPageClass)(parentClass)
+		}
 	}
+
+	overrides := NavigationPageOverrides{
+
+		Hidden:  noop_NavigationPage_Hidden,
+		Hiding:  noop_NavigationPage_Hiding,
+		Showing: noop_NavigationPage_Showing,
+		Shown:   noop_NavigationPage_Shown,
+	}
+	if pclass != nil {
+
+		if pclass.hidden != nil {
+			overrides.Hidden = v.hidden
+		}
+		if pclass.hiding != nil {
+			overrides.Hiding = v.hiding
+		}
+		if pclass.showing != nil {
+			overrides.Showing = v.showing
+		}
+		if pclass.shown != nil {
+			overrides.Shown = v.shown
+		}
+	}
+
+	return overrides
 }
+
+func noop_NavigationPage_Hidden() {}
+
+func noop_NavigationPage_Hiding() {}
+
+func noop_NavigationPage_Showing() {}
+
+func noop_NavigationPage_Shown() {}
 
 // NavigationPage: page within navigationview or navigationsplitview.
 //
@@ -532,7 +565,10 @@ type NavigationViewOverrides struct {
 }
 
 func defaultNavigationViewOverrides(v *NavigationView) NavigationViewOverrides {
-	return NavigationViewOverrides{}
+
+	overrides := NavigationViewOverrides{}
+
+	return overrides
 }
 
 // NavigationView: page-based navigation container.

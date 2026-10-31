@@ -32,7 +32,10 @@ type ShortcutsDialogOverrides struct {
 }
 
 func defaultShortcutsDialogOverrides(v *ShortcutsDialog) ShortcutsDialogOverrides {
-	return ShortcutsDialogOverrides{}
+
+	overrides := ShortcutsDialogOverrides{}
+
+	return overrides
 }
 
 // ShortcutsDialog: dialog that displays application's keyboard shortcuts.

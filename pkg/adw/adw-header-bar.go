@@ -61,7 +61,10 @@ type HeaderBarOverrides struct {
 }
 
 func defaultHeaderBarOverrides(v *HeaderBar) HeaderBarOverrides {
-	return HeaderBarOverrides{}
+
+	overrides := HeaderBarOverrides{}
+
+	return overrides
 }
 
 // HeaderBar: title bar widget.

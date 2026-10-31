@@ -99,7 +99,10 @@ type ToolbarViewOverrides struct {
 }
 
 func defaultToolbarViewOverrides(v *ToolbarView) ToolbarViewOverrides {
-	return ToolbarViewOverrides{}
+
+	overrides := ToolbarViewOverrides{}
+
+	return overrides
 }
 
 // ToolbarView: widget containing a page, as well as top and/or bottom bars.

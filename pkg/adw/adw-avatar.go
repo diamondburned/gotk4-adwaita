@@ -33,7 +33,10 @@ type AvatarOverrides struct {
 }
 
 func defaultAvatarOverrides(v *Avatar) AvatarOverrides {
-	return AvatarOverrides{}
+
+	overrides := AvatarOverrides{}
+
+	return overrides
 }
 
 // Avatar: widget displaying an image, with a generated fallback.

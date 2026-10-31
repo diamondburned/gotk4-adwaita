@@ -32,7 +32,10 @@ type SwitchRowOverrides struct {
 }
 
 func defaultSwitchRowOverrides(v *SwitchRow) SwitchRowOverrides {
-	return SwitchRowOverrides{}
+
+	overrides := SwitchRowOverrides{}
+
+	return overrides
 }
 
 // SwitchRow: gtk.ListBoxRow used to represent two states.

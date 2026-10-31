@@ -32,7 +32,10 @@ type ButtonContentOverrides struct {
 }
 
 func defaultButtonContentOverrides(v *ButtonContent) ButtonContentOverrides {
-	return ButtonContentOverrides{}
+
+	overrides := ButtonContentOverrides{}
+
+	return overrides
 }
 
 // ButtonContent: helper widget for creating buttons.

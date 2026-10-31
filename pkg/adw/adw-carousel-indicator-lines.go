@@ -32,7 +32,10 @@ type CarouselIndicatorLinesOverrides struct {
 }
 
 func defaultCarouselIndicatorLinesOverrides(v *CarouselIndicatorLines) CarouselIndicatorLinesOverrides {
-	return CarouselIndicatorLinesOverrides{}
+
+	overrides := CarouselIndicatorLinesOverrides{}
+
+	return overrides
 }
 
 // CarouselIndicatorLines lines indicator for carousel.

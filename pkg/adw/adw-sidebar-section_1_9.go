@@ -41,7 +41,10 @@ type SidebarSectionOverrides struct {
 }
 
 func defaultSidebarSectionOverrides(v *SidebarSection) SidebarSectionOverrides {
-	return SidebarSectionOverrides{}
+
+	overrides := SidebarSectionOverrides{}
+
+	return overrides
 }
 
 // SidebarSection: section within sidebar.

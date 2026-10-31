@@ -32,7 +32,10 @@ type LayoutOverrides struct {
 }
 
 func defaultLayoutOverrides(v *Layout) LayoutOverrides {
-	return LayoutOverrides{}
+
+	overrides := LayoutOverrides{}
+
+	return overrides
 }
 
 // Layout: individual layout in multilayoutview.

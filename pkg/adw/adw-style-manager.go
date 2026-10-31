@@ -77,7 +77,10 @@ type StyleManagerOverrides struct {
 }
 
 func defaultStyleManagerOverrides(v *StyleManager) StyleManagerOverrides {
-	return StyleManagerOverrides{}
+
+	overrides := StyleManagerOverrides{}
+
+	return overrides
 }
 
 // StyleManager class for managing application-wide styling.

@@ -32,7 +32,10 @@ type WrapBoxOverrides struct {
 }
 
 func defaultWrapBoxOverrides(v *WrapBox) WrapBoxOverrides {
-	return WrapBoxOverrides{}
+
+	overrides := WrapBoxOverrides{}
+
+	return overrides
 }
 
 // WrapBox: box-like widget that can wrap into multiple lines.

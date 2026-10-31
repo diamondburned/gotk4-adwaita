@@ -32,7 +32,10 @@ type ClampScrollableOverrides struct {
 }
 
 func defaultClampScrollableOverrides(v *ClampScrollable) ClampScrollableOverrides {
-	return ClampScrollableOverrides{}
+
+	overrides := ClampScrollableOverrides{}
+
+	return overrides
 }
 
 // ClampScrollable: scrollable clamp.

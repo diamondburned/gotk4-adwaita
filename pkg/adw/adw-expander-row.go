@@ -32,7 +32,10 @@ type ExpanderRowOverrides struct {
 }
 
 func defaultExpanderRowOverrides(v *ExpanderRow) ExpanderRowOverrides {
-	return ExpanderRowOverrides{}
+
+	overrides := ExpanderRowOverrides{}
+
+	return overrides
 }
 
 // ExpanderRow: gtk.ListBoxRow used to reveal widgets.

@@ -32,7 +32,10 @@ type BreakpointBinOverrides struct {
 }
 
 func defaultBreakpointBinOverrides(v *BreakpointBin) BreakpointBinOverrides {
-	return BreakpointBinOverrides{}
+
+	overrides := BreakpointBinOverrides{}
+
+	return overrides
 }
 
 // BreakpointBin: widget that changes layout based on available size.

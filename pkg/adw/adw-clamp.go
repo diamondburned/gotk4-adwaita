@@ -32,7 +32,10 @@ type ClampOverrides struct {
 }
 
 func defaultClampOverrides(v *Clamp) ClampOverrides {
-	return ClampOverrides{}
+
+	overrides := ClampOverrides{}
+
+	return overrides
 }
 
 // Clamp: widget constraining its child to a given size.

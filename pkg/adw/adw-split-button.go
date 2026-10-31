@@ -35,7 +35,10 @@ type SplitButtonOverrides struct {
 }
 
 func defaultSplitButtonOverrides(v *SplitButton) SplitButtonOverrides {
-	return SplitButtonOverrides{}
+
+	overrides := SplitButtonOverrides{}
+
+	return overrides
 }
 
 // SplitButton: combined button and dropdown widget.

@@ -35,7 +35,10 @@ type TabBarOverrides struct {
 }
 
 func defaultTabBarOverrides(v *TabBar) TabBarOverrides {
-	return TabBarOverrides{}
+
+	overrides := TabBarOverrides{}
+
+	return overrides
 }
 
 // TabBar: tab bar for tabview.

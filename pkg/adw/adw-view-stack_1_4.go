@@ -33,7 +33,10 @@ type ViewStackPagesOverrides struct {
 }
 
 func defaultViewStackPagesOverrides(v *ViewStackPages) ViewStackPagesOverrides {
-	return ViewStackPagesOverrides{}
+
+	overrides := ViewStackPagesOverrides{}
+
+	return overrides
 }
 
 // ViewStackPages: auxiliary class used by viewstack.

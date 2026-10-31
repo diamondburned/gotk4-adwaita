@@ -33,7 +33,10 @@ type CarouselOverrides struct {
 }
 
 func defaultCarouselOverrides(v *Carousel) CarouselOverrides {
-	return CarouselOverrides{}
+
+	overrides := CarouselOverrides{}
+
+	return overrides
 }
 
 // Carousel: paginated scrolling widget.

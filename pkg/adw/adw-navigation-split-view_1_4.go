@@ -32,7 +32,10 @@ type NavigationSplitViewOverrides struct {
 }
 
 func defaultNavigationSplitViewOverrides(v *NavigationSplitView) NavigationSplitViewOverrides {
-	return NavigationSplitViewOverrides{}
+
+	overrides := NavigationSplitViewOverrides{}
+
+	return overrides
 }
 
 // NavigationSplitView: widget presenting sidebar and content side by side or as

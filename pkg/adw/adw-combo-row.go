@@ -33,7 +33,10 @@ type ComboRowOverrides struct {
 }
 
 func defaultComboRowOverrides(v *ComboRow) ComboRowOverrides {
-	return ComboRowOverrides{}
+
+	overrides := ComboRowOverrides{}
+
+	return overrides
 }
 
 // ComboRow: gtk.ListBoxRow used to choose from a list of items.

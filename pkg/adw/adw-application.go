@@ -33,7 +33,10 @@ type ApplicationOverrides struct {
 }
 
 func defaultApplicationOverrides(v *Application) ApplicationOverrides {
-	return ApplicationOverrides{}
+
+	overrides := ApplicationOverrides{}
+
+	return overrides
 }
 
 // Application: base class for Adwaita applications.

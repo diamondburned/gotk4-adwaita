@@ -33,7 +33,10 @@ type SpinnerPaintableOverrides struct {
 }
 
 func defaultSpinnerPaintableOverrides(v *SpinnerPaintable) SpinnerPaintableOverrides {
-	return SpinnerPaintableOverrides{}
+
+	overrides := SpinnerPaintableOverrides{}
+
+	return overrides
 }
 
 // SpinnerPaintable: paintable showing a loading spinner.

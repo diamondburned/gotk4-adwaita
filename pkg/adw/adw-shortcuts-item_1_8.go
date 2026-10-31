@@ -32,7 +32,10 @@ type ShortcutsItemOverrides struct {
 }
 
 func defaultShortcutsItemOverrides(v *ShortcutsItem) ShortcutsItemOverrides {
-	return ShortcutsItemOverrides{}
+
+	overrides := ShortcutsItemOverrides{}
+
+	return overrides
 }
 
 // ShortcutsItem: object representing an individual shortcut in

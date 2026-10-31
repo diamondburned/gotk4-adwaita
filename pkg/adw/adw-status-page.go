@@ -33,7 +33,10 @@ type StatusPageOverrides struct {
 }
 
 func defaultStatusPageOverrides(v *StatusPage) StatusPageOverrides {
-	return StatusPageOverrides{}
+
+	overrides := StatusPageOverrides{}
+
+	return overrides
 }
 
 // StatusPage: page used for empty/error states and similar use-cases.

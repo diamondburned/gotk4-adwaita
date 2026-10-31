@@ -33,7 +33,10 @@ type ApplicationWindowOverrides struct {
 }
 
 func defaultApplicationWindowOverrides(v *ApplicationWindow) ApplicationWindowOverrides {
-	return ApplicationWindowOverrides{}
+
+	overrides := ApplicationWindowOverrides{}
+
+	return overrides
 }
 
 // ApplicationWindow: freeform application window.

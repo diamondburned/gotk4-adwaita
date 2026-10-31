@@ -34,7 +34,10 @@ type EnumListItemOverrides struct {
 }
 
 func defaultEnumListItemOverrides(v *EnumListItem) EnumListItemOverrides {
-	return EnumListItemOverrides{}
+
+	overrides := EnumListItemOverrides{}
+
+	return overrides
 }
 
 // EnumListItem: AdwEnumListItem is the type of items in a enumlistmodel.
@@ -141,7 +144,10 @@ type EnumListModelOverrides struct {
 }
 
 func defaultEnumListModelOverrides(v *EnumListModel) EnumListModelOverrides {
-	return EnumListModelOverrides{}
+
+	overrides := EnumListModelOverrides{}
+
+	return overrides
 }
 
 // EnumListModel: gio.ListModel representing values of a given enum.

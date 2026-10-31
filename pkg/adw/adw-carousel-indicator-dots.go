@@ -32,7 +32,10 @@ type CarouselIndicatorDotsOverrides struct {
 }
 
 func defaultCarouselIndicatorDotsOverrides(v *CarouselIndicatorDots) CarouselIndicatorDotsOverrides {
-	return CarouselIndicatorDotsOverrides{}
+
+	overrides := CarouselIndicatorDotsOverrides{}
+
+	return overrides
 }
 
 // CarouselIndicatorDots dots indicator for carousel.

@@ -33,7 +33,10 @@ type WindowOverrides struct {
 }
 
 func defaultWindowOverrides(v *Window) WindowOverrides {
-	return WindowOverrides{}
+
+	overrides := WindowOverrides{}
+
+	return overrides
 }
 
 // Window: freeform window.

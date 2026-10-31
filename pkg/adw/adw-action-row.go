@@ -39,10 +39,28 @@ type ActionRowOverrides struct {
 }
 
 func defaultActionRowOverrides(v *ActionRow) ActionRowOverrides {
-	return ActionRowOverrides{
-		Activate: v.activate,
+	var pclass *C.AdwActionRowClass
+	if parentClass := coreglib.PeekParentClass(v); parentClass != nil {
+		if C.g_type_check_class_is_a((*C.GTypeClass)(parentClass), C.GType(GTypeActionRow)) != C.FALSE {
+			pclass = (*C.AdwActionRowClass)(parentClass)
+		}
 	}
+
+	overrides := ActionRowOverrides{
+
+		Activate: noop_ActionRow_Activate,
+	}
+	if pclass != nil {
+
+		if pclass.activate != nil {
+			overrides.Activate = v.activate
+		}
+	}
+
+	return overrides
 }
+
+func noop_ActionRow_Activate() {}
 
 // ActionRow: gtk.ListBoxRow used to present actions.
 //

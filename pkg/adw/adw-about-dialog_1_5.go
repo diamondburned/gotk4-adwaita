@@ -33,7 +33,10 @@ type AboutDialogOverrides struct {
 }
 
 func defaultAboutDialogOverrides(v *AboutDialog) AboutDialogOverrides {
-	return AboutDialogOverrides{}
+
+	overrides := AboutDialogOverrides{}
+
+	return overrides
 }
 
 // AboutDialog: dialog showing information about the application.

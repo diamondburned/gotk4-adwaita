@@ -33,7 +33,10 @@ type BottomSheetOverrides struct {
 }
 
 func defaultBottomSheetOverrides(v *BottomSheet) BottomSheetOverrides {
-	return BottomSheetOverrides{}
+
+	overrides := BottomSheetOverrides{}
+
+	return overrides
 }
 
 // BottomSheet: bottom sheet with an optional bottom bar.

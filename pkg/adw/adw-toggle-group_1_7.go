@@ -35,7 +35,10 @@ type ToggleOverrides struct {
 }
 
 func defaultToggleOverrides(v *Toggle) ToggleOverrides {
-	return ToggleOverrides{}
+
+	overrides := ToggleOverrides{}
+
+	return overrides
 }
 
 // Toggle: toggle within togglegroup.
@@ -492,7 +495,10 @@ type ToggleGroupOverrides struct {
 }
 
 func defaultToggleGroupOverrides(v *ToggleGroup) ToggleGroupOverrides {
-	return ToggleGroupOverrides{}
+
+	overrides := ToggleGroupOverrides{}
+
+	return overrides
 }
 
 // ToggleGroup: group of exclusive toggles.
