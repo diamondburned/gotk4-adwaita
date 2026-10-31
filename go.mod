@@ -4,7 +4,7 @@ go 1.24.0
 
 toolchain go1.24.3
 
-require github.com/diamondburned/gotk4 v0.4.0
+require github.com/diamondburned/gotk4 v0.4.2-0.20261031093702-169e0f82bca8
 
 require (
 	github.com/davecgh/go-spew v1.1.1 // indirect
